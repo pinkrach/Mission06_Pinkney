@@ -1,11 +1,19 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Mission06_Pinkney.Models;
+using SQLitePCL;
 
 namespace Mission06_Pinkney.Controllers;
 
 public class HomeController : Controller
 {
+    //create an instance with larger scope to store variable
+    private MovieContext _context;
+    public HomeController(MovieContext temp) //Constructor
+    {
+        _context = temp;
+    }
+    
     public IActionResult Index()
     {
         return View();
@@ -25,6 +33,13 @@ public class HomeController : Controller
     [HttpPost]
     public IActionResult Form(Movie response)
     {
+        if (ModelState.IsValid)
+        {
+            _context.Movies.Add(response);
+            _context.SaveChanges();
+            
+            return View("Confirmation", response);
+        }
         return View(response);
     }
 

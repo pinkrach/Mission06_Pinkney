@@ -212,3 +212,4 @@
 /Users/rachelpinkney/RiderProjects/Mission06_Pinkney/Mission06_Pinkney/bin/Debug/net10.0/runtimes/win-x86/native/e_sqlite3.dll
 /Users/rachelpinkney/RiderProjects/Mission06_Pinkney/Mission06_Pinkney/obj/Debug/net10.0/Mission06_Pinkney.csproj.AssemblyReference.cache
 /Users/rachelpinkney/RiderProjects/Mission06_Pinkney/Mission06_Pinkney/obj/Debug/net10.0/Mission0.FA5608B5.Up2Date
+/Users/rachelpinkney/RiderProjects/Mission06_Pinkney/Mission06_Pinkney/obj/Debug/net10.0/Mission06_Pinkney.sourcelink.json
