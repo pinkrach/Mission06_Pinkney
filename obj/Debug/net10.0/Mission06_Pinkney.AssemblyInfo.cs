@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Mission06_Pinkney")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2f48c4be186a63188273a3744e2740fd57175a6f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cabab37eec13b62fd7fe999b3e1587f6fd35d446")]
 [assembly: System.Reflection.AssemblyProductAttribute("Mission06_Pinkney")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Mission06_Pinkney")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

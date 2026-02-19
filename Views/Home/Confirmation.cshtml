@@ -6,16 +6,18 @@
 }
 
 <h2>Submission Successful!</h2>
-<p>Thank you for adding @Model.Title to the collection.</p>
+<p>Thank you for adding <strong>@Model.Title</strong> to the collection!</p>
 
 <ul>
-    <li><strong>Category:</strong> @Model.Category</li>
+    <li><strong>Category:</strong> @Model.Category?.CategoryName</li>
     <li><strong>Director(s):</strong> @Model.Director</li>
     <li><strong>Year:</strong> @Model.Year</li>
     <li><strong>Rating:</strong> @Model.Rating</li>
-    <li><strong>Edited:</strong> @(Model.Edited)</li>
-    <li><strong>Lent:</strong> @(Model.Lent)</li>
+    <li><strong>Edited:</strong> @(Model.Edited == 1 ? "Yes" : "No")</li>
+    <li><strong>Lent:</strong> @(Model.LentTo)</li>
+    <li><strong>Copied To Plex:</strong> @(Model.CopiedToPlex == 1 ? "Yes" : "No")</li>
     <li><strong>Notes:</strong> @Model.Notes</li>
 </ul>
 
-<a asp-controller="Home" asp-action="Index">Back to Home</a>
+<a class="btn btn-info" asp-controller="Home" asp-action="Index">Back to Home</a>
+<a class="btn btn-info" asp-controller="Home" asp-action="FilmCollection">View Film Collection</a>

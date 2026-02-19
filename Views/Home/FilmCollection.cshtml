@@ -1,0 +1,50 @@
+@model List<Movie>
+
+@{
+    ViewBag.Title = "Film Collection";
+    Layout = "_Layout";
+}
+
+<h2>Film Collection</h2>
+
+<table class="table table-bordered table-striped">
+    <thead class="fw-bold table-dark">
+        <tr>
+            <td>Category</td>
+            <td>Title</td>
+            <td>Year</td>
+            <td>Director</td>
+            <td>Rating</td>
+            <td>Edited</td>
+            <td>LentTo</td>
+            <td>CopiedToPlex</td>
+            <td>Notes</td>
+            <td></td>
+            <td></td>
+        </tr>
+        
+    </thead>
+    
+@foreach (var temp in Model)
+{
+    <tbody>
+    <tr>
+        <td>@temp.Category?.CategoryName</td>
+        <td>@temp.Title</td>
+        <td>@temp.Year</td>
+        <td>@temp.Director</td>
+        <td>@temp.Rating</td>
+        
+        @* Displays the 1 or 0 as a yes or no*@
+        <td>@(temp.Edited == 1 ? "Yes" : "No")</td> 
+        <td>@temp.LentTo</td> 
+        <td>@(temp.CopiedToPlex == 1 ? "Yes" : "No")</td>
+        <td>@temp.Notes</td> 
+        
+        @*Routes to Edit and Delete*@
+        <td><a class="btn btn-info" asp-controller="Home" asp-action="Edit" asp-route-id="@temp.MovieId">Edit</a></td>
+        <td><a class="btn btn-danger" asp-controller="Home" asp-action="Delete" asp-route-id="@temp.MovieId">Delete</a></td>
+    </tr>
+    </tbody> 
+}
+</table>

@@ -1,36 +1,38 @@
+﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace Mission06_Pinkney.Models;
 
-public class Movie
+public partial class Movie
 {
-    //required fields
     [Key]
     [Required]
     public int MovieId { get; set; }
+
+    public int? CategoryId { get; set; }
     
     [Required(ErrorMessage = "Title is required")]
-    public string Title { get; set; }
+    public string Title { get; set; } = null!;
     
-    [Required(ErrorMessage = "Category is required")]
-    public string Category { get; set; }
-    
+    //Set the range of year to reasonable values
     [Required(ErrorMessage = "Year is required")]
     [Range(1888, 2100, ErrorMessage = "Year must be between 1888 and 2100.")]
-    public int? Year { get; set; }
-    
-    [Required(ErrorMessage = "Director is required")]
-    public string Director { get; set; }
-   
-    [Required(ErrorMessage = "Rating is required")]
-    public string Rating { get; set; }
-    
-    //not required
-    public bool? Edited  { get; set; }
-    
-    public string? Lent { get; set; }
-    
-    [MaxLength(25, ErrorMessage = "Notes cannot exceed 25 characters")]
+    public int Year { get; set; }
+
+    public string? Director { get; set; }
+
+    public string? Rating { get; set; }
+
+    [Required(ErrorMessage = "Edited is required")]
+    public int Edited { get; set; }
+
+    public string? LentTo { get; set; }
+
+    [Required(ErrorMessage = "Copied To Plex is required")] 
+    public int CopiedToPlex { get; set; }
+
     public string? Notes { get; set; }
-    
+
+    public virtual Category? Category { get; set; }
 }
